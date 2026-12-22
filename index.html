@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Образование и квалификация — Мария Алексеевна Бражникова</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c2430;
+      --muted: #606c7b;
+      --accent: #2c6e63;
+      --accent-soft: #e6f2ef;
+      --border: #e3e7ec;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(28, 36, 48, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 24px 0 28px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      min-width: 240px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(28, 36, 48, 0.09);
+    }
+
+    .card-preview {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #eef1f4;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-preview img.thumb-rotate-90 {
+      transform: rotate(90deg);
+      max-width: 220px;
+      max-height: 320px;
+    }
+
+    .card-preview:hover img {
+      transform: scale(1.04);
+    }
+
+    .card-preview:hover img.thumb-rotate-90 {
+      transform: rotate(90deg) scale(1.04);
+    }
+
+    .card-preview:active img {
+      transform: scale(1.09);
+    }
+
+    .card-preview:active img.thumb-rotate-90 {
+      transform: rotate(90deg) scale(1.09);
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .year {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+
+    .org {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .meta {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta span {
+      color: var(--muted);
+    }
+
+    /* Модальное окно просмотра скана */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 32, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      overflow: auto;
+      animation: modalZoomIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes modalZoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      border: none;
+      background: rgba(0, 0, 0, 0.08);
+      color: #1c2430;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal img {
+      max-width: 82vw;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .rotate-90 {
+      transform: rotate(90deg);
+      max-height: 62vh !important;
+      margin: 40px 0;
+    }
+
+    .modal-caption {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      .search-input { width: 100%; }
+      .container { padding: 24px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Образование, переподготовка и повышение квалификации</h1>
+      <p class="subtitle">Бражникова Мария Алексеевна · нажмите на любую карточку, чтобы открыть скан</p>
+    </header>
+
+    <div class="controls">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-category="all">Все</button>
+        <button class="filter-btn" data-category="higher">Высшее образование</button>
+        <button class="filter-btn" data-category="retraining">Переподготовка</button>
+        <button class="filter-btn" data-category="upgrade">Повышение квалификации</button>
+        <button class="filter-btn" data-category="cert">Сертификаты и свидетельства</button>
+      </div>
+      <input type="search" id="search" class="search-input" placeholder="Поиск по названию или вузу...">
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
+      <img id="modalImg" src="" alt="Скан документа" decoding="async">
+      <div class="modal-caption" id="modalCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    const docs = [
+      // Профессиональная переподготовка
+      {
+        category: "retraining",
+        type: "Проф. переподготовка",
+        year: "2025",
+        title: "Превентивное персонализированное управление здоровьем головного мозга (Нейрокоуч)",
+        org: "ООО «Университет образовательной медицины» (ИНТЦ МГУ «Воробьёвы горы»), Москва",
+        date: "26.11.2025 (обучение: 21.06.2024 – 21.08.2025)",
+        hours: "814 ак. часов",
+        number: "772415496644, рег. № 128",
+        file: "Скан 18-compressed.jpeg",
+        rotate: true
+      },
+      {
+        category: "retraining",
+        type: "Проф. переподготовка",
+        year: "2023",
+        title: "Клинический коучинг здоровья (Clinical Health Coaching)",
+        org: "ООО «ПЛС» / УОМ, Москва",
+        date: "27.11.2023 (обучение: 24.02.2023 – 25.11.2023)",
+        hours: "432 ак. часа",
+        number: "772418713986, рег. № 14",
+        file: "Клинический коучинг-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "retraining",
+        type: "Проф. переподготовка",
+        year: "2022",
+        title: "Специалист по практической и клинической нутрициологии",
+        org: "ООО «Первая профессиональная школа нутрициологии НутриФест» / УОМ, Москва",
+        date: "01.11.2022 (обучение: 28.01.2022 – 31.10.2022)",
+        hours: "396 ак. часов",
+        number: "772418108077, рег. № 283",
+        file: "photo_5285383645361284540_y-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "retraining",
+        type: "Проф. переподготовка",
+        year: "2022",
+        title: "Специалист по функциональной нутрициологии",
+        org: "ООО «Первая профессиональная школа нутрициологии НутриФест» / УОМ, Москва",
+        date: "17.01.2022 (обучение: 23.04.2021 – 30.12.2021)",
+        hours: "324 ак. часа",
+        number: "772416174665, рег. № 527",
+        file: "photo_5285383645361284538_y-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "retraining",
+        type: "Проф. переподготовка",
+        year: "2021",
+        title: "Функциональная нормализация веса и пищевого поведения",
+        org: "ООО «Институт Функциональной Интегративной Диетологии и Нутрициологии» / УОМ, Москва",
+        date: "29.12.2021 (протокол от 23.12.2021)",
+        hours: "508 ак. часов",
+        number: "772416204767, рег. № 51",
+        file: "ВЕС 001-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "retraining",
+        type: "Проф. переподготовка",
+        year: "2021",
+        title: "Микробиология (квалификация: Микробиолог)",
+        org: "АНО ДПО «Московская академия народного хозяйства и государственной службы», Москва",
+        date: "05.08.2021 (обучение: 05.05.2021 – 05.08.2021)",
+        hours: "—",
+        number: "рег. № 21-108015",
+        file: "Диплом микробиолога 001-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "retraining",
+        type: "Проф. переподготовка",
+        year: "2021",
+        title: "Специалист по модификации образа жизни и немедикаментозному оздоровлению (Health Coach)",
+        org: "ООО «ПЛС» / PreventAge Lifestyle School, Москва",
+        date: "01.06.2021 (обучение: 24.04.2020 – 31.05.2021)",
+        hours: "528 ак. часов",
+        number: "772413894947, рег. № 2.227",
+        file: "photo_5285383645361284535_y-compressed.jpeg",
+        rotate: true
+      },
+
+      // Повышение квалификации
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2025",
+        title: "Эксперт по микробиому. Актуальные методы оценки и коррекция дисбиотических нарушений",
+        org: "ООО «Университет образовательной медицины», Москва",
+        date: "04.06.2025 (обучение: 17.02.2025 – 30.05.2025)",
+        hours: "72 ак. часа",
+        number: "772418098333, рег. № 8",
+        file: "26.06.25 Повышение квал. Микробиом-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2025",
+        title: "Интегративная системная диагностика: современные инструменты специалиста превентивного управления здоровьем",
+        org: "ООО «Университет образовательной медицины», Москва",
+        date: "24.03.2025 (обучение: 28.10.2024 – 14.03.2025)",
+        hours: "144 ак. часа",
+        number: "772418098206, рег. № 29",
+        file: "УОМ повышение квалификации-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2024",
+        title: "Стратегия терапевтического выбора для врачей персонализированной медицины",
+        org: "ОЧУ ДПО «Институт междисциплинарной медицины», Москва",
+        date: "30.11.2024 (обучение: 29.11.2024 – 30.11.2024)",
+        hours: "18 ак. часов",
+        number: "770401045751, рег. № 0631",
+        file: "Скан 17-compressed.jpeg",
+        rotate: true
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2024",
+        title: "Реинжиниринг иммунитета",
+        org: "ООО «Университет образовательной медицины», Москва",
+        date: "19.06.2024 (обучение: 22.01.2024 – 20.05.2024)",
+        hours: "74 ак. часа",
+        number: "772418098148, рег. № 10",
+        file: "УОМ_Удостоверение_о_ПК_Реинжиниринг_иммунитета-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2023",
+        title: "Тандем генетики и микробиоты: интерпретация и практическое использование",
+        org: "ФГАОУ ВО НИУ ИТМО, Санкт-Петербург",
+        date: "16.12.2023 (обучение: 14.12.2023 – 16.12.2023)",
+        hours: "36 часов",
+        number: "782419474986, рег. № 55.02-ДПО-13/23-1009",
+        file: "Скан 15-compressed.jpeg",
+        rotate: true
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2023",
+        title: "Системная детоксикация организма",
+        org: "ООО «ПЛС», Москва",
+        date: "02.10.2023 (обучение: 26.06.2023 – 29.09.2023)",
+        hours: "70 ак. часов",
+        number: "772413894189, рег. № 2",
+        file: "ПЛС_Детоксикация_Повышение_квалификации-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2023",
+        title: "Экология микробиоты и способы ее коррекции",
+        org: "ФГАОУ ВО НИУ ИТМО, Санкт-Петербург",
+        date: "24.06.2023 (обучение: 22.06.2023 – 24.06.2023)",
+        hours: "36 часов",
+        number: "782419105374, рег. № 55.02-ДПО-13/23-489",
+        file: "Повышение квалификации СПб 2023-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2022",
+        title: "Микробиом человека. Функциональный подход доказательной медицины в нутрициологической практике",
+        org: "ООО «Университет образовательной медицины», Москва",
+        date: "01.11.2022 (обучение: 11.06.2022 – 31.10.2022)",
+        hours: "122 ак. часа",
+        number: "772418097891, рег. № 35",
+        file: "Скан 10-compressed.jpeg",
+        rotate: true
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2022",
+        title: "Основы молекулярной нутрициологии: теория и практика",
+        org: "ООО «Институт Функциональной Интегративной Диетологии и Нутрициологии», Москва",
+        date: "13.01.2022 (обучение: 15.08.2020 – 31.01.2021)",
+        hours: "45 ак. часов",
+        number: "772413436280, рег. № 131",
+        file: "photo_5285383645361284541_y-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2021",
+        title: "Специалист по гармонизации кишечного микробиома",
+        org: "ООО МИП «Новая Ремедика» / Академия специалистов индустрии здоровья, Москва",
+        date: "2021 (обучение: 24.05.2021 – 10.07.2021)",
+        hours: "72 часа",
+        number: "рег. № Д 7032",
+        file: "Кишечный микробиом диплом 001-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "upgrade",
+        type: "Повышение квалификации",
+        year: "2021",
+        title: "Продвинутые психологические, консультативные и коучинговые технологии для модификации образа жизни и немедикаментозного оздоровления",
+        org: "ООО «ПЛС» / PreventAge Lifestyle School, Москва",
+        date: "01.06.2021 (обучение: 07.07.2020 – 31.05.2021)",
+        hours: "120 ак. часов",
+        number: "772413893657, рег. № 2.228",
+        file: "photo_5285383645361284537_y-compressed.jpeg",
+        rotate: false
+      },
+
+      // Сертификаты и свидетельства
+      {
+        category: "cert",
+        type: "Сертификат специалиста",
+        year: "2023",
+        title: "Масс-спектрометрия микробных маркеров (оценка микроэкологического статуса человека)",
+        org: "Институт аналитической токсикологии / Interlab",
+        date: "23.03.2023",
+        hours: "—",
+        number: "—",
+        file: "Скан 11-compressed.jpeg",
+        rotate: true
+      },
+      {
+        category: "cert",
+        type: "Международный сертификат",
+        year: "2021",
+        title: "Tools for Health and Wellness Coaching",
+        org: "PreventAge Lifestyle School & European Coaching Association (ECA)",
+        date: "24.04.2020 – 31.05.2021",
+        hours: "60 часов",
+        number: "BOC-52/05-21",
+        file: "photo_5285383645361284536_y-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "cert",
+        type: "Свидетельство",
+        year: "2020",
+        title: "Младшая сестра милосердия",
+        org: "МКОУ Шелеховского района «СОШ № 5», г. Шелехов",
+        date: "15.05.2020",
+        hours: "350 ак. часов",
+        number: "3324381291562, рег. № 152",
+        file: "Медсестра 1 001-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "cert",
+        type: "Свидетельство",
+        year: "2020",
+        title: "Авторский метод оздоровления Е. С. Солодовниковой",
+        org: "Оздоровительный центр Е. С. Солодовниковой, Крым",
+        date: "2020",
+        hours: "—",
+        number: "—",
+        file: "Свидетельство_метод_Солодовниковой_001-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "cert",
+        type: "Сертификат",
+        year: "2018",
+        title: "Артикуляционно-рефлекторный массаж. Часть 2 (висцеральный массаж, позвоночник, таз, ноги и стопы)",
+        org: "УОЦ «РодНик», Краснодар (преподаватель — Иванов А. С.)",
+        date: "23–25 августа 2018",
+        hours: "—",
+        number: "—",
+        file: "Сертификат массаж Иванова 2 001-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "cert",
+        type: "Сертификат",
+        year: "2018",
+        title: "Артикуляционно-рефлекторный массаж. Часть 1 (лицо, череп, плечевой пояс, позвоночник, висцеральный массаж)",
+        org: "УОЦ «РодНик», Краснодар (преподаватель — Иванов А. С.)",
+        date: "19–21 августа 2018",
+        hours: "—",
+        number: "—",
+        file: "Сертификат массаж Иванова 1 001-compressed.jpeg",
+        rotate: false
+      },
+      {
+        category: "cert",
+        type: "Свидетельство РАНМ",
+        year: "2016",
+        title: "Рефлекторно-раздражающая коррекция послойно тканей и сосудов путем ударно-динамического воздействия и вакуумной терапии",
+        org: "Аккредитованный центр подготовки специалистов по оздоровлению РАНМ, Новосибирск",
+        date: "06.08.2016 – 06.11.2016",
+        hours: "—",
+        number: "—",
+        file: "Свидетельство РАНМ 001-compressed.jpeg",
+        rotate: false
+      },
+
+      // Высшее образование
+      {
+        category: "higher",
+        type: "Диплом с отличием",
+        year: "2003",
+        title: "Психолог по специальности «Психология»",
+        org: "Московский государственный университет сервиса, Москва",
+        date: "20.06.2003 (на фамилию Силазнова)",
+        hours: "—",
+        number: "ВСA 0076819, рег. № 26746",
+        file: "Диплом психолога 1 001-compressed.jpeg",
+        rotate: true
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+    const filters = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("search");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCaption = document.getElementById("modalCaption");
+    const modalClose = document.getElementById("modalClose");
+
+    let activeCategory = "all";
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = docs.filter(d => {
+        const matchCat = activeCategory === "all" || d.category === activeCategory;
+        const matchText = !q ||
+          d.title.toLowerCase().includes(q) ||
+          d.org.toLowerCase().includes(q) ||
+          d.number.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      grid.innerHTML = filtered.map(d => {
+        const fullSrc = encodeURI(`images/${d.file}`);
+        return `
+        <article class="card">
+          <div class="card-preview" onclick="openModal('${fullSrc}', '${d.title.replace(/'/g, "\\'")}', ${d.rotate})">
+            <img src="${fullSrc}" alt="${d.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" class="${d.rotate ? 'thumb-rotate-90' : ''}">
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge">${d.type}</span>
+              <span class="year">${d.year}</span>
+            </div>
+            <h3>${d.title}</h3>
+            <p class="org">${d.org}</p>
+            <ul class="meta">
+              <li><span>Дата:</span> ${d.date}</li>
+              ${d.hours !== "—" ? `<li><span>Объём:</span> ${d.hours}</li>` : ""}
+              ${d.number !== "—" ? `<li><span>Номер:</span> ${d.number}</li>` : ""}
+            </ul>
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    filters.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filters.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+
+    window.openModal = (src, caption, rotate) => {
+      modalImg.src = src;
+      modalImg.className = rotate ? "rotate-90" : "";
+      modalCaption.textContent = caption;
+      modal.classList.add("open");
+    };
+
+    const closeModal = () => modal.classList.remove("open");
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    render();
+  </script>
+</body>
+</html>
