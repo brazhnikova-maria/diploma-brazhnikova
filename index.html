@@ -155,6 +155,12 @@
       max-height: 320px;
     }
 
+    .card-preview img.thumb-rotate-270 {
+      transform: rotate(270deg);
+      max-width: 220px;
+      max-height: 320px;
+    }
+
     .card-preview:hover img {
       transform: scale(1.04);
     }
@@ -163,12 +169,20 @@
       transform: rotate(90deg) scale(1.04);
     }
 
+    .card-preview:hover img.thumb-rotate-270 {
+      transform: rotate(270deg) scale(1.04);
+    }
+
     .card-preview:active img {
       transform: scale(1.09);
     }
 
     .card-preview:active img.thumb-rotate-90 {
       transform: rotate(90deg) scale(1.09);
+    }
+
+    .card-preview:active img.thumb-rotate-270 {
+      transform: rotate(270deg) scale(1.09);
     }
 
     .card-body {
@@ -303,6 +317,12 @@
       margin: 40px 0;
     }
 
+    .rotate-270 {
+      transform: rotate(270deg);
+      max-height: 62vh !important;
+      margin: 40px 0;
+    }
+
     .modal-caption {
       font-size: 13px;
       color: var(--muted);
@@ -358,7 +378,7 @@
         hours: "814 ак. часов",
         number: "772415496644, рег. № 128",
         file: "Скан 18-compressed.jpeg",
-        rotate: true
+        rotate: 90
       },
       {
         category: "retraining",
@@ -370,7 +390,7 @@
         hours: "432 ак. часа",
         number: "772418713986, рег. № 14",
         file: "Клинический коучинг-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "retraining",
@@ -382,7 +402,7 @@
         hours: "396 ак. часов",
         number: "772418108077, рег. № 283",
         file: "photo_5285383645361284540_y-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "retraining",
@@ -394,7 +414,7 @@
         hours: "324 ак. часа",
         number: "772416174665, рег. № 527",
         file: "photo_5285383645361284538_y-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "retraining",
@@ -406,7 +426,7 @@
         hours: "508 ак. часов",
         number: "772416204767, рег. № 51",
         file: "ВЕС 001-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "retraining",
@@ -418,7 +438,7 @@
         hours: "—",
         number: "рег. № 21-108015",
         file: "Диплом микробиолога 001-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "retraining",
@@ -430,7 +450,7 @@
         hours: "528 ак. часов",
         number: "772413894947, рег. № 2.227",
         file: "photo_5285383645361284535_y-compressed.jpeg",
-        rotate: true
+        rotate: 270
       },
 
       // Повышение квалификации
@@ -444,7 +464,7 @@
         hours: "72 ак. часа",
         number: "772418098333, рег. № 8",
         file: "26.06.25 Повышение квал. Микробиом-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "upgrade",
@@ -456,7 +476,7 @@
         hours: "144 ак. часа",
         number: "772418098206, рег. № 29",
         file: "УОМ повышение квалификации-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "upgrade",
@@ -468,7 +488,7 @@
         hours: "18 ак. часов",
         number: "770401045751, рег. № 0631",
         file: "Скан 17-compressed.jpeg",
-        rotate: true
+        rotate: 90
       },
       {
         category: "upgrade",
@@ -480,7 +500,7 @@
         hours: "74 ак. часа",
         number: "772418098148, рег. № 10",
         file: "УОМ_Удостоверение_о_ПК_Реинжиниринг_иммунитета-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "upgrade",
@@ -492,7 +512,7 @@
         hours: "36 часов",
         number: "782419474986, рег. № 55.02-ДПО-13/23-1009",
         file: "Скан 15-compressed.jpeg",
-        rotate: true
+        rotate: 90
       },
       {
         category: "upgrade",
@@ -504,7 +524,7 @@
         hours: "70 ак. часов",
         number: "772413894189, рег. № 2",
         file: "ПЛС_Детоксикация_Повышение_квалификации-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "upgrade",
@@ -516,7 +536,7 @@
         hours: "36 часов",
         number: "782419105374, рег. № 55.02-ДПО-13/23-489",
         file: "Повышение квалификации СПб 2023-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "upgrade",
@@ -528,7 +548,7 @@
         hours: "122 ак. часа",
         number: "772418097891, рег. № 35",
         file: "Скан 10-compressed.jpeg",
-        rotate: true
+        rotate: 90
       },
       {
         category: "upgrade",
@@ -540,7 +560,7 @@
         hours: "45 ак. часов",
         number: "772413436280, рег. № 131",
         file: "photo_5285383645361284541_y-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "upgrade",
@@ -552,7 +572,7 @@
         hours: "72 часа",
         number: "рег. № Д 7032",
         file: "Кишечный микробиом диплом 001-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "upgrade",
@@ -564,7 +584,7 @@
         hours: "120 ак. часов",
         number: "772413893657, рег. № 2.228",
         file: "photo_5285383645361284537_y-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
 
       // Сертификаты и свидетельства
@@ -578,7 +598,7 @@
         hours: "—",
         number: "—",
         file: "Скан 11-compressed.jpeg",
-        rotate: true
+        rotate: 90
       },
       {
         category: "cert",
@@ -590,7 +610,7 @@
         hours: "60 часов",
         number: "BOC-52/05-21",
         file: "photo_5285383645361284536_y-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "cert",
@@ -602,7 +622,7 @@
         hours: "350 ак. часов",
         number: "3324381291562, рег. № 152",
         file: "Медсестра 1 001-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "cert",
@@ -614,7 +634,7 @@
         hours: "—",
         number: "—",
         file: "Свидетельство_метод_Солодовниковой_001-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "cert",
@@ -626,7 +646,7 @@
         hours: "—",
         number: "—",
         file: "Сертификат массаж Иванова 2 001-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "cert",
@@ -638,7 +658,7 @@
         hours: "—",
         number: "—",
         file: "Сертификат массаж Иванова 1 001-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
       {
         category: "cert",
@@ -650,7 +670,7 @@
         hours: "—",
         number: "—",
         file: "Свидетельство РАНМ 001-compressed.jpeg",
-        rotate: false
+        rotate: 0
       },
 
       // Высшее образование
@@ -664,7 +684,7 @@
         hours: "—",
         number: "ВСA 0076819, рег. № 26746",
         file: "Диплом психолога 1 001-compressed.jpeg",
-        rotate: true
+        rotate: 90
       }
     ];
 
@@ -691,10 +711,11 @@
 
       grid.innerHTML = filtered.map(d => {
         const fullSrc = encodeURI(`images/${d.file}`);
+        const thumbClass = d.rotate === 90 ? 'thumb-rotate-90' : (d.rotate === 270 ? 'thumb-rotate-270' : '');
         return `
         <article class="card">
           <div class="card-preview" onclick="openModal('${fullSrc}', '${d.title.replace(/'/g, "\\'")}', ${d.rotate})">
-            <img src="${fullSrc}" alt="${d.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" class="${d.rotate ? 'thumb-rotate-90' : ''}">
+            <img src="${fullSrc}" alt="${d.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" class="${thumbClass}">
           </div>
           <div class="card-body">
             <div class="card-top">
@@ -727,7 +748,7 @@
 
     window.openModal = (src, caption, rotate) => {
       modalImg.src = src;
-      modalImg.className = rotate ? "rotate-90" : "";
+      modalImg.className = rotate === 90 ? "rotate-90" : (rotate === 270 ? "rotate-270" : "");
       modalCaption.textContent = caption;
       modal.classList.add("open");
     };
