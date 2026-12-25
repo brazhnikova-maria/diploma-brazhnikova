@@ -139,6 +139,20 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    .pages-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(28, 36, 48, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
     .card-preview img {
       max-width: 100%;
       max-height: 100%;
@@ -244,7 +258,7 @@
       color: var(--muted);
     }
 
-    /* Модальное окно просмотра скана */
+    /* Модальное окно просмотра скана с каруселью */
     .modal {
       display: none;
       position: fixed;
@@ -269,7 +283,7 @@
       max-height: 90vh;
       background: #fff;
       border-radius: 12px;
-      padding: 16px;
+      padding: 16px 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -302,10 +316,41 @@
       font-size: 20px;
       line-height: 1;
       cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: rgba(28, 36, 48, 0.12);
+      color: #1c2430;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease;
+    }
+
+    .modal-nav:hover {
+      background: rgba(28, 36, 48, 0.24);
+    }
+
+    .modal-nav.prev { left: 10px; }
+    .modal-nav.next { right: 10px; }
+
+    .modal-content.has-carousel .modal-nav {
+      display: flex;
     }
 
     .modal img {
-      max-width: 82vw;
+      max-width: 78vw;
       max-height: 76vh;
       object-fit: contain;
       border-radius: 6px;
@@ -333,6 +378,7 @@
       .grid { grid-template-columns: 1fr; }
       .search-input { width: 100%; }
       .container { padding: 24px 14px 48px; }
+      .modal-content { padding: 16px 38px; }
     }
   </style>
 </head>
@@ -358,8 +404,10 @@
   </div>
 
   <div class="modal" id="modal">
-    <div class="modal-content">
+    <div class="modal-content" id="modalContent">
       <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
+      <button class="modal-nav prev" id="modalPrev" aria-label="Предыдущая страница">&#8249;</button>
+      <button class="modal-nav next" id="modalNext" aria-label="Следующая страница">&#8250;</button>
       <img id="modalImg" src="" alt="Скан документа" decoding="async">
       <div class="modal-caption" id="modalCaption"></div>
     </div>
@@ -389,32 +437,23 @@
         date: "27.11.2023 (обучение: 24.02.2023 – 25.11.2023)",
         hours: "432 ак. часа",
         number: "772418713986, рег. № 14",
-        file: "Клинический коучинг-compressed.jpeg",
-        rotate: 0
-      },
-      {
-        category: "retraining",
-        type: "Приложение к диплому",
-        year: "2023",
-        title: "Приложение к диплому № 772418713986 («Клинический коучинг здоровья», стр. 1)",
-        org: "ООО «ПЛС», Москва",
-        date: "24.02.2023 – 25.11.2023",
-        hours: "432 ак. часа",
-        number: "772418713986",
-        file: "uxuCwnewNdUOJWTCjZRmrYjDc0gjBiGBCLVFpubhQ9bl4Cec492mrHY5FnAeNiPlG4D2Mgr1b9QGmqKtPfhdOIB-.jpg",
-        rotate: 0
-      },
-      {
-        category: "retraining",
-        type: "Приложение к диплому",
-        year: "2023",
-        title: "Приложение к диплому № 772418713986 («Клинический коучинг здоровья», перечень дисциплин, стр. 2)",
-        org: "ООО «ПЛС», Москва",
-        date: "24.02.2023 – 25.11.2023",
-        hours: "432 ак. часа",
-        number: "772418713986",
-        file: "Y1tFqTWj8T0u0_BCQtbV7Z7uDpHK1_YY_IExgp5X35oCECb7FBFmsP_QRfFly1HHfwPWzqhdn_iPxbAgftyzs52o.jpg",
-        rotate: 0
+        files: [
+          {
+            file: "Клинический коучинг-compressed.jpeg",
+            caption: "Диплом «Клинический коучинг здоровья» (стр. 1 из 3)",
+            rotate: 0
+          },
+          {
+            file: "uxuCwnewNdUOJWTCjZRmrYjDc0gjBiGBCLVFpubhQ9bl4Cec492mrHY5FnAeNiPlG4D2Mgr1b9QGmqKtPfhdOIB-.jpg",
+            caption: "Приложение к диплому № 772418713986 — стр. 1 (2 из 3)",
+            rotate: 0
+          },
+          {
+            file: "Y1tFqTWj8T0u0_BCQtbV7Z7uDpHK1_YY_IExgp5X35oCECb7FBFmsP_QRfFly1HHfwPWzqhdn_iPxbAgftyzs52o.jpg",
+            caption: "Приложение к диплому № 772418713986 — перечень дисциплин, стр. 2 (3 из 3)",
+            rotate: 0
+          }
+        ]
       },
       {
         category: "retraining",
@@ -1004,11 +1043,16 @@
     const filters = document.querySelectorAll(".filter-btn");
     const searchInput = document.getElementById("search");
     const modal = document.getElementById("modal");
+    const modalContent = document.getElementById("modalContent");
     const modalImg = document.getElementById("modalImg");
     const modalCaption = document.getElementById("modalCaption");
     const modalClose = document.getElementById("modalClose");
+    const modalPrev = document.getElementById("modalPrev");
+    const modalNext = document.getElementById("modalNext");
 
     let activeCategory = "all";
+    let currentSlides = [];
+    let currentSlideIndex = 0;
 
     // Подставляем количество документов в скобках на каждой вкладке
     filters.forEach(btn => {
@@ -1018,6 +1062,11 @@
         : docs.filter(d => d.category === cat).length;
       btn.textContent = `${btn.textContent} (${count})`;
     });
+
+    function getSlides(doc) {
+      if (doc.files && doc.files.length) return doc.files;
+      return [{ file: doc.file, caption: doc.title, rotate: doc.rotate || 0 }];
+    }
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
@@ -1031,12 +1080,17 @@
       });
 
       grid.innerHTML = filtered.map(d => {
-        const fullSrc = encodeURI(`images/${d.file}`);
-        const thumbClass = d.rotate === 90 ? 'thumb-rotate-90' : (d.rotate === 270 ? 'thumb-rotate-270' : '');
+        const docIndex = docs.indexOf(d);
+        const slides = getSlides(d);
+        const cover = slides[0];
+        const fullSrc = encodeURI(`images/${cover.file}`);
+        const thumbClass = cover.rotate === 90 ? 'thumb-rotate-90' : (cover.rotate === 270 ? 'thumb-rotate-270' : '');
+        const badgeHtml = slides.length > 1 ? `<span class="pages-badge">1 / ${slides.length}</span>` : '';
         return `
         <article class="card">
-          <div class="card-preview" onclick="openModal('${fullSrc}', '${d.title.replace(/'/g, "\\'")}', ${d.rotate})">
+          <div class="card-preview" onclick="openDoc(${docIndex})">
             <img src="${fullSrc}" alt="${d.title.replace(/"/g, '&quot;')}" loading="lazy" decoding="async" class="${thumbClass}">
+            ${badgeHtml}
           </div>
           <div class="card-body">
             <div class="card-top">
@@ -1056,6 +1110,39 @@
       }).join("");
     }
 
+    function showSlide(index) {
+      if (!currentSlides.length) return;
+      currentSlideIndex = (index + currentSlides.length) % currentSlides.length;
+      const slide = currentSlides[currentSlideIndex];
+      modalImg.src = encodeURI(`images/${slide.file}`);
+      modalImg.className = slide.rotate === 90 ? "rotate-90" : (slide.rotate === 270 ? "rotate-270" : "");
+      modalCaption.textContent = slide.caption;
+      modalContent.classList.toggle("has-carousel", currentSlides.length > 1);
+    }
+
+    window.openDoc = docIndex => {
+      currentSlides = getSlides(docs[docIndex]);
+      showSlide(0);
+      modal.classList.add("open");
+    };
+
+    const closeModal = () => modal.classList.remove("open");
+
+    modalPrev.addEventListener("click", () => showSlide(currentSlideIndex - 1));
+    modalNext.addEventListener("click", () => showSlide(currentSlideIndex + 1));
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", e => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (!modal.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (currentSlides.length > 1) {
+        if (e.key === "ArrowLeft") showSlide(currentSlideIndex - 1);
+        if (e.key === "ArrowRight") showSlide(currentSlideIndex + 1);
+      }
+    });
+
     filters.forEach(btn => {
       btn.addEventListener("click", () => {
         filters.forEach(b => b.classList.remove("active"));
@@ -1066,23 +1153,6 @@
     });
 
     searchInput.addEventListener("input", render);
-
-    window.openModal = (src, caption, rotate) => {
-      modalImg.src = src;
-      modalImg.className = rotate === 90 ? "rotate-90" : (rotate === 270 ? "rotate-270" : "");
-      modalCaption.textContent = caption;
-      modal.classList.add("open");
-    };
-
-    const closeModal = () => modal.classList.remove("open");
-
-    modalClose.addEventListener("click", closeModal);
-    modal.addEventListener("click", e => {
-      if (e.target === modal) closeModal();
-    });
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
-    });
 
     render();
   </script>
