@@ -394,6 +394,30 @@
       },
       {
         category: "retraining",
+        type: "Приложение к диплому",
+        year: "2023",
+        title: "Приложение к диплому № 772418713986 («Клинический коучинг здоровья», стр. 1)",
+        org: "ООО «ПЛС», Москва",
+        date: "24.02.2023 – 25.11.2023",
+        hours: "432 ак. часа",
+        number: "772418713986",
+        file: "uxuCwnewNdUOJWTCjZRmrYjDc0gjBiGBCLVFpubhQ9bl4Cec492mrHY5FnAeNiPlG4D2Mgr1b9QGmqKtPfhdOIB-.jpg",
+        rotate: 0
+      },
+      {
+        category: "retraining",
+        type: "Приложение к диплому",
+        year: "2023",
+        title: "Приложение к диплому № 772418713986 («Клинический коучинг здоровья», перечень дисциплин, стр. 2)",
+        org: "ООО «ПЛС», Москва",
+        date: "24.02.2023 – 25.11.2023",
+        hours: "432 ак. часа",
+        number: "772418713986",
+        file: "Y1tFqTWj8T0u0_BCQtbV7Z7uDpHK1_YY_IExgp5X35oCECb7FBFmsP_QRfFly1HHfwPWzqhdn_iPxbAgftyzs52o.jpg",
+        rotate: 0
+      },
+      {
+        category: "retraining",
         type: "Проф. переподготовка",
         year: "2022",
         title: "Специалист по практической и клинической нутрициологии",
@@ -587,7 +611,7 @@
         rotate: 0
       },
 
-      // Сертификаты и свидетельства (старые + новые из пачек 5–11)
+      // Сертификаты и свидетельства
       {
         category: "cert",
         type: "Сертификат",
@@ -706,30 +730,6 @@
         hours: "—",
         number: "—",
         file: "za6x33M_WMrL9N7huiDmfgT8mrUJ4JO-lwZCoyaR1pIsJy7YgbCC-VBu2U31edatXjhBtc8uoG9-s7XS349Rh_0eXf3jkg.jpg",
-        rotate: 0
-      },
-      {
-        category: "cert",
-        type: "Приложение к диплому",
-        year: "2023",
-        title: "Приложение к диплому № 772418713986 («Клинический коучинг здоровья», стр. 1)",
-        org: "ООО «ПЛС», Москва",
-        date: "24.02.2023 – 25.11.2023",
-        hours: "432 ак. часа",
-        number: "772418713986",
-        file: "uxuCwnewNdUOJWTCjZRmrYjDc0gjBiGBCLVFpubhQ9bl4Cec492mrHY5FnAeNiPlG4D2Mgr1b9QGmqKtPfhdOIB-.jpg",
-        rotate: 0
-      },
-      {
-        category: "cert",
-        type: "Приложение к диплому",
-        year: "2023",
-        title: "Приложение к диплому № 772418713986 («Клинический коучинг здоровья», перечень дисциплин, стр. 2)",
-        org: "ООО «ПЛС», Москва",
-        date: "24.02.2023 – 25.11.2023",
-        hours: "432 ак. часа",
-        number: "772418713986",
-        file: "Y1tFqTWj8T0u0_BCQtbV7Z7uDpHK1_YY_IExgp5X35oCECb7FBFmsP_QRfFly1HHfwPWzqhdn_iPxbAgftyzs52o.jpg",
         rotate: 0
       },
       {
@@ -1009,6 +1009,15 @@
     const modalClose = document.getElementById("modalClose");
 
     let activeCategory = "all";
+
+    // Подставляем количество документов в скобках на каждой вкладке
+    filters.forEach(btn => {
+      const cat = btn.dataset.category;
+      const count = cat === "all"
+        ? docs.length
+        : docs.filter(d => d.category === cat).length;
+      btn.textContent = `${btn.textContent} (${count})`;
+    });
 
     function render() {
       const q = searchInput.value.trim().toLowerCase();
